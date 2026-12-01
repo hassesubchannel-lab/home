@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>開発者画面</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f3f0; --panel:#ffffff; --ink:#17181c; --ink2:#55586a; --ink3:#8a8d9b; --line:#e0dfd8; --soft:#f0efea;
+  --accent:#e4572e; --ok:#2a9d5c; --warn:#c77d00; --err:#c62f3c; --sel:#fff3ee;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){ --bg:#111215; --panel:#1a1b20; --ink:#f1f0ec; --ink2:#a9abb8; --ink3:#767987; --line:#2b2d35; --soft:#22232a; --sel:#2a1f1b; }
+}
+:root[data-theme="dark"]{ --bg:#111215; --panel:#1a1b20; --ink:#f1f0ec; --ink2:#a9abb8; --ink3:#767987; --line:#2b2d35; --soft:#22232a; --sel:#2a1f1b; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans",sans-serif;font-size:14px;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lbox{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px 28px;box-shadow:0 20px 50px -25px rgba(0,0,0,.35)}
+.lbox .lg{width:44px;height:44px;border-radius:13px;background:var(--ink);display:grid;place-items:center;margin-bottom:18px}
+.lbox .lg svg{width:22px;height:22px}
+.lbox h1{font-size:20px;margin:0 0 4px}
+.lbox p{margin:0 0 20px;color:var(--ink2);font-size:13px}
+.lbox .row{display:flex;gap:8px}
+.lbox input{flex:1;min-width:0}
+.lerr{color:var(--err);font-size:13px;min-height:20px;margin-top:10px}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* fields */
+input[type=text],input[type=password],input[type=url],input[type=search],select,textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ink2)}
+textarea{resize:vertical;min-height:84px;line-height:1.6}
+label.f{display:block;margin-bottom:14px}
+label.f>span{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:5px}
+.hint{font-size:12px;color:var(--ink3);margin-top:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+@media (max-width:640px){.two,.three{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;white-space:nowrap;font-size:13px;font-weight:500;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--ink3)}
+.btn svg{width:16px;height:16px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pri:hover{opacity:.88}
+.btn.danger{color:var(--err)}
+.btn.danger.armed{background:var(--err);color:#fff;border-color:var(--err)}
+.btn:disabled{opacity:.45;cursor:default}
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px}
+.ck{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13.5px}
+.ck input{width:17px;height:17px;accent-color:var(--accent)}
+
+/* app */
+header.app{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:10px;padding:10px 20px;flex-wrap:wrap}
+.hbar h1{font-family:Outfit,"Noto Sans JP",sans-serif;font-size:17px;margin:0;font-weight:800;margin-right:4px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.pill.dirty{background:#fff1d6;color:#8a5600}
+.pill.ok{background:#dff3e6;color:#1d6b3e}
+:root[data-theme="dark"] .pill.dirty{background:#3a2c10;color:#ffcf73}
+:root[data-theme="dark"] .pill.ok{background:#14301f;color:#7fdca3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.dirty{background:#3a2c10;color:#ffcf73}:root:not([data-theme="light"]) .pill.ok{background:#14301f;color:#7fdca3}}
+.hbar .sp{flex:1}
+.tabs{display:flex;gap:2px;padding:0 14px;overflow-x:auto}
+.tab{border:0;background:none;padding:10px 12px;cursor:pointer;color:var(--ink2);border-bottom:2px solid transparent;font-weight:500;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+.banner{margin:14px 20px 0;padding:10px 14px;border-radius:12px;background:var(--sel);border:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+.banner .sp{flex:1}
+main.app{padding:18px 20px 60px;max-width:1240px;margin:0 auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel h2{font-size:16px;margin:0 0 4px}
+.panel .sub{color:var(--ink3);font-size:12.5px;margin:0 0 18px}
+.stack>*+*{margin-top:16px}
+
+/* works */
+.works{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media (max-width:860px){.works{grid-template-columns:1fr}}
+.lhead{display:flex;gap:8px;margin-bottom:10px}
+.lhead input{flex:1}
+ul.items{list-style:none;margin:0;padding:0;max-height:calc(100vh - 250px);overflow:auto}
+@media (max-width:860px){ul.items{max-height:320px}}
+.item{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:10px;cursor:pointer;border:1px solid transparent;user-select:none}
+.item:hover{background:var(--soft)}
+.item.sel{background:var(--sel);border-color:var(--line)}
+.item.drag{opacity:.4}
+.item.over{box-shadow:inset 0 2px 0 var(--accent)}
+.handle{cursor:grab;color:var(--ink3);display:grid;place-items:center;width:18px}
+.handle svg{width:14px;height:14px}
+.dot{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;color:#fff;font-family:Outfit,sans-serif;font-size:10.5px;font-weight:800}
+.iname{flex:1;min-width:0}
+.iname b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.iname small{color:var(--ink3);font-size:11.5px}
+.item.hid .iname b{color:var(--ink3);text-decoration:line-through}
+.eye{border:0;background:none;cursor:pointer;color:var(--ink3);width:28px;height:28px;border-radius:8px;display:grid;place-items:center}
+.eye:hover{background:var(--line);color:var(--ink)}
+.eye svg{width:16px;height:16px}
+.nourl{font-size:10.5px;color:var(--warn);border:1px solid currentColor;border-radius:5px;padding:0 4px;margin-left:4px}
+.edhead{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.edhead .dot{width:44px;height:44px;border-radius:12px;font-size:15px}
+.edhead h2{margin:0;flex:1;min-width:0;font-size:18px}
+.eff{display:flex;gap:8px;align-items:center;background:var(--soft);border-radius:10px;padding:8px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;margin:-4px 0 14px;word-break:break-all}
+.eff span{flex:1}
+.eff.none{color:var(--warn);font-family:inherit}
+.imgrow{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.thumb{width:192px;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);background:var(--soft) center/cover no-repeat;flex:none;display:grid;place-items:center;color:var(--ink3);font-size:12px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.imgside{flex:1;min-width:220px}
+.imgside .grow{margin-top:8px;flex-wrap:wrap}
+.swatches{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sw{width:26px;height:26px;border-radius:8px;border:2px solid transparent;cursor:pointer}
+.sw.on{border-color:var(--ink)}
+input[type=color]{width:40px;height:30px;border:1px solid var(--line);border-radius:8px;background:none;padding:2px;cursor:pointer}
+.actions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+.actions .sp{flex:1}
+
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th,table.t td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.t th{font-size:12px;color:var(--ink3);font-weight:500}
+table.t td.u{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}
+table.t input{padding:6px 9px}
+.grow{display:flex;gap:6px;align-items:center}
+.log{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--soft);border-radius:10px;padding:10px 12px;white-space:pre-wrap;min-height:40px;color:var(--ink2)}
+.log .ok{color:var(--ok)}.log .err{color:var(--err)}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100vw - 32px)}
+#toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<!-- ログイン -->
+<div id="login">
+  <form class="lbox" id="lform" autocomplete="off">
+    <div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="var(--panel)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <h1>開発者画面</h1>
+    <p>パスワードを入れてください。</p>
+    <div class="row">
+      <input type="password" id="pw" placeholder="パスワード" aria-label="パスワード" autofocus>
+      <button class="btn pri" type="submit">入る</button>
+    </div>
+    <div class="lerr" id="lerr"></div>
+    <p style="margin:6px 0 0"><a href="./" style="color:var(--ink3);font-size:12.5px">まとめサイトへ戻る</a></p>
+  </form>
+</div>
+
+<!-- 開発者画面 -->
+<div id="app" class="hide">
+  <header class="app">
+    <div class="hbar">
+      <h1>開発者画面</h1>
+      <span class="pill" id="state">読み込み中</span>
+      <span class="sp"></span>
+      <a class="btn" href="./?preview" target="_blank" rel="noopener" title="この下書きでまとめサイトを開く">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>プレビュー</a>
+      <button class="btn" id="exportBtn" title="sites.json として保存">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>書き出し</button>
+      <button class="btn" id="importBtn" title="JSONファイルを読み込む">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 19h16"/></svg>読み込み</button>
+      <button class="btn pri" id="ghSaveTop" title="Ctrl+S">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7 9.5 17.5 4 12"/></svg>GitHubへ保存</button>
+      <button class="btn" id="logout">ログアウト</button>
+      <input type="file" id="fileIn" accept=".json,application/json" class="hide">
+      <input type="file" id="imgIn" accept="image/*" class="hide">
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="works" aria-selected="true">作品</button>
+      <button class="tab" role="tab" data-t="site" aria-selected="false">サイト設定</button>
+      <button class="tab" role="tab" data-t="gh" aria-selected="false">GitHub連携</button>
+      <button class="tab" role="tab" data-t="pass" aria-selected="false">パスワード</button>
+    </nav>
+  </header>
+  <div class="banner hide" id="draftBanner">
+    <span>このブラウザに保存された下書きを表示しています。公開中の sites.json とは内容が違います。</span><span class="sp"></span>
+    <button class="btn" id="discardDraft">公開中の内容に戻す</button>
+  </div>
+
+  <main class="app">
+    <!-- 作品 -->
+    <section data-p="works">
+      <div class="works">
+        <div class="panel" style="padding:14px">
+          <div class="lhead">
+            <input type="search" id="filter" placeholder="作品をさがす">
+            <button class="btn" id="addBtn" title="作品を追加">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>追加</button>
+          </div>
+          <ul class="items" id="items"></ul>
+          <div class="hint" style="margin-top:8px">左のつまみを上下にドラッグすると並び順が変わります。目のボタンで表示／非表示。</div>
+        </div>
+        <div class="panel" id="editor"></div>
+      </div>
+    </section>
+
+    <!-- サイト設定 -->
+    <section data-p="site" class="hide stack">
+      <div class="panel">
+        <h2>サイトの見出し</h2>
+        <p class="sub">まとめサイトの一番上に出る文字です。</p>
+        <div class="two">
+          <label class="f"><span>サイト名</span><input type="text" data-s="title"></label>
+          <label class="f"><span>作者名（フッター）</span><input type="text" data-s="author"></label>
+        </div>
+        <label class="f"><span>小見出し（英字がおすすめ）</span><input type="text" data-s="eyebrow" placeholder="Portfolio"></label>
+        <label class="f"><span>紹介文</span><textarea data-s="subtitle"></textarea></label>
+      </div>
+      <div class="panel">
+        <h2>作品URLの基準</h2>
+        <p class="sub">各作品の「URL」が空のときは、ここの基準URLと作品の「パス」をつないだURLに移動します。基準URLも空なら、まとめサイトからの相対パスで開きます（同じリポジトリに全部の作品があるとき）。</p>
+        <label class="f"><span>基準URL</span><input type="url" data-s="baseUrl" placeholder="https://ユーザー名.github.io/リポジトリ名/"><div class="hint" id="baseGuess"></div></label>
+        <h2 style="margin-top:8px">移動先の一覧</h2>
+        <p class="sub">実際にリンクされるURLです。クリックで開いて確認できます。</p>
+        <div style="overflow:auto"><table class="t" id="linkTable"></table></div>
+      </div>
+      <div class="panel">
+        <h2>ジャンル</h2>
+        <p class="sub">絞り込みボタンの名前と順番です。IDは英数字で、作品のジャンル設定に使います。</p>
+        <table class="t" id="genreTable"></table>
+        <div style="margin-top:12px"><button class="btn" id="addGenre">ジャンルを追加</button></div>
+      </div>
+    </section>
+
+    <!-- GitHub -->
+    <section data-p="gh" class="hide stack">
+      <div class="panel">
+        <h2>GitHubに直接保存</h2>
+        <p class="sub">個人アクセストークンを使い、リポジトリの sites.json を書き換えます。保存から1分ほどで GitHub Pages に反映されます。</p>
+        <div class="three">
+          <label class="f"><span>ユーザー名（owner）</span><input type="text" data-g="owner" placeholder="例: hamun"></label>
+          <label class="f"><span>リポジトリ名</span><input type="text" data-g="repo" placeholder="例: works"></label>
+          <label class="f"><span>ブランチ</span><input type="text" data-g="branch" placeholder="main"></label>
+        </div>
+        <label class="f"><span>ファイルのパス</span><input type="text" data-g="path" placeholder="sites.json"><div class="hint">リポジトリの中での場所。まとめサイトがフォルダの中にあるときは「フォルダ名/sites.json」。</div></label>
+        <label class="f"><span>個人アクセストークン</span><input type="password" id="token" placeholder="github_pat_... または ghp_..." autocomplete="off"><div class="hint">トークンは sites.json には入りません。このブラウザの中だけに保存します。</div></label>
+        <div class="checks"><label class="ck"><input type="checkbox" id="remember">このブラウザに記憶する（自分の端末だけで）</label></div>
+        <label class="f"><span>コミットメッセージ</span><input type="text" id="cmsg" placeholder="作品一覧を更新"></label>
+        <div class="grow" style="flex-wrap:wrap">
+          <button class="btn" id="ghTest">接続を確認</button>
+          <button class="btn" id="ghLoad">GitHubから読み込む</button>
+          <button class="btn pri" id="ghSave">GitHubへ保存</button>
+        </div>
+        <div class="log" id="ghLog" style="margin-top:14px">まだ何もしていません。</div>
+      </div>
+      <div class="panel">
+        <h2>トークンの作り方</h2>
+        <ol style="margin:6px 0 0;padding-left:20px;color:var(--ink2)">
+          <li>GitHub の Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</li>
+          <li>Repository access で「Only select repositories」にして、このサイトのリポジトリだけを選ぶ</li>
+          <li>Permissions の Contents を「Read and write」にする</li>
+          <li>できたトークンを上の欄に貼る</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- パスワード -->
+    <section data-p="pass" class="hide">
+      <div class="panel" style="max-width:520px">
+        <h2>パスワードを変える</h2>
+        <p class="sub">新しいパスワードは sites.json に（暗号化ではなくハッシュ値として）入ります。GitHubへ保存するか、書き出した sites.json をアップロードすると有効になります。</p>
+        <label class="f"><span>今のパスワード</span><input type="password" id="pwOld" autocomplete="off"></label>
+        <label class="f"><span>新しいパスワード（8文字以上）</span><input type="password" id="pwNew" autocomplete="off"></label>
+        <label class="f"><span>もう一度</span><input type="password" id="pwNew2" autocomplete="off"></label>
+        <button class="btn pri" id="pwChange">変更する</button>
+        <div class="lerr" id="pwMsg"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- sites.json が読めないとき（ファイルを直接開いたときなど）に使う予備のデータ。build.py が sites.json から書き写します -->
+<script id="fallback" type="application/json">{"settings":{"title":"hamun works","subtitle":"ゲーム、シミュレーター、ツール、架空の鉄道と道路。これまでに作ったものをまとめています。","author":"hamun","baseUrl":"","github":{"owner":"","repo":"","branch":"main","path":"sites.json"},"passHash":"5a93b1f5c9a668a0dc4c4c92d4baf382530edc21712135530663912b404c01af","genres":[{"id":"game","name":"ゲーム"},{"id":"sim","name":"シミュレーター"},{"id":"tool","name":"ツール"},{"id":"transit","name":"交通・乗り物"},{"id":"web","name":"Webサイト"}]},"sites":[{"id":"pingpong","name":"スピンラリー 卓球","mark":"TT","genre":"game","desc":"1人称の3D卓球。回転を選んで打つリアルな物理で、CPU戦・練習・オンライン対戦ができます。","url":"","path":"pingpong/","tags":["3D","オンライン"],"color":"#e4572e","visible":true,"featured":true,"image":"images/pingpong.jpg"},{"id":"tennis","name":"スピンラリー テニス","mark":"TN","genre":"game","desc":"卓球の物理をもとにした3Dテニス。ダブルス、4人オンライン、風、ミニゲームあり。","url":"","path":"tennis/","tags":["3D","オンライン"],"color":"#2a9d5c","visible":true,"featured":true,"image":"images/tennis.jpg"},{"id":"volleyball","name":"スパイクアリーナ","mark":"VB","genre":"game","desc":"1人称で選手1人を動かすバレーボール。ポジション自由配置、対戦・協力・観戦のオンライン。","url":"","path":"volleyball/","tags":["3D","オンライン"],"color":"#f2a541","visible":true,"featured":false,"image":"images/volleyball.jpg"},{"id":"soccer","name":"キックオフ・スタジアム","mark":"FC","genre":"game","desc":"11対11のサッカー。中継カメラで全員を操作するモードと、1人称で1人を操作するモード。","url":"","path":"soccer/","tags":["3D"],"color":"#3a7d44","visible":true,"featured":false,"image":"images/soccer.jpg"},{"id":"bowling","name":"ストライク・レーン","mark":"BW","genre":"game","desc":"10フレーム制の3Dボウリング。CPU対戦、ふたりで交代、スペアの練習モード。","url":"","path":"bowling/","tags":["3D"],"color":"#6c4ab6","visible":true,"featured":false,"image":"images/bowling.jpg"},{"id":"race","name":"のりものグランプリ","mark":"GP","genre":"game","desc":"車・バイク・電車・飛行機・ボートなど6種類の乗り物で走る3Dレース。6コース。","url":"","path":"race/","tags":["3D"],"color":"#d62246","visible":true,"featured":false,"image":"images/race.jpg"},{"id":"action","name":"とびこえ100","mark":"JP","genre":"game","desc":"2D横スクロールのアクション。ジャンプ、ダッシュ、かべキックでステージを進みます。","url":"","path":"action/","tags":["2D"],"color":"#ff8c42","visible":true,"featured":false,"image":"images/action.jpg"},{"id":"ramen","name":"ラーメン屋シミュレーター","mark":"RM","genre":"sim","desc":"3Dでラーメン屋を経営。仕込み、茹で、盛り付け、接客、片付けまで自分の手で。","url":"","path":"ramen/","tags":["3D","経営"],"color":"#c1440e","visible":true,"featured":true,"image":"images/ramen.jpg"},{"id":"quake-sim","name":"地震シミュレーター","mark":"EQ","genre":"sim","desc":"過去の地震や想定地震を再生。震度分布、緊急地震速報、テレビ風の速報画面、津波まで。","url":"","path":"quake-sim/","tags":["防災","地図"],"color":"#b23a48","visible":true,"featured":true,"image":"images/quake-sim.jpg"},{"id":"disaster-sim","name":"自然災害シミュレーター","mark":"DS","genre":"sim","desc":"地震・台風・線状降水帯を選んで再生する災害シミュレーター（試作）。","url":"","path":"disaster-sim/","tags":["防災","試作"],"color":"#1d6f8f","visible":true,"featured":false,"image":"images/disaster-sim.jpg"},{"id":"piano","name":"ピアノ練習ツール","mark":"PF","genre":"tool","desc":"楽譜（PDF・MusicXML・MIDI）を読み込んで、落ちてくる音符で弾き方を見せます。","url":"","path":"piano/","tags":["音楽"],"color":"#c2185b","visible":true,"featured":false,"image":"images/piano.jpg"},{"id":"center-station","name":"中心駅さがし","mark":"CS","genre":"tool","desc":"参加者の最寄り駅から、みんなが集まりやすい中心の駅を探す幹事向けツール。","url":"","path":"center-station/","tags":["地図","幹事"],"color":"#0077b6","visible":true,"featured":false,"image":"images/center-station.jpg"},{"id":"bus-spots","name":"バス旅行 行き先アンケート","mark":"BS","genre":"tool","desc":"地図にピンと写真で行きたいスポットを集める、バス旅行の行き先希望ツール。","url":"","path":"bus-spots/","tags":["地図","幹事"],"color":"#2b9348","visible":true,"featured":false,"image":"images/bus-spots.jpg"},{"id":"ido-tanoshimi","name":"移動を楽しむ旅プラン","mark":"MV","genre":"tool","desc":"移動そのものを楽しむ旅の候補を出し、アリ／ナシで選んでいく研究用ツール（試作）。","url":"","path":"ido-tanoshimi/","tags":["研究","試作"],"color":"#5f0f40","visible":true,"featured":false,"image":"images/ido-tanoshimi.jpg"},{"id":"wrr","name":"WRR 世界旅客高速鉄道","mark":"WR","genre":"transit","desc":"架空の鉄道会社の公式サイト。路線、運賃、特急の案内。","url":"","path":"wrr/","tags":["架空","鉄道"],"color":"#14396a","visible":true,"featured":false,"image":"images/wrr.jpg"},{"id":"hasshahyo","name":"発車標シミュレーター WRR版","mark":"DP","genre":"transit","desc":"種別と行先を選んで駅の発車標を作れます。画像として保存も可能。","url":"","path":"hasshahyo/hasshahyo-wrr.html","tags":["架空","鉄道"],"color":"#22223b","visible":true,"featured":false,"image":"images/hasshahyo.jpg"},{"id":"nerco","name":"NERCO 高速道路","mark":"NE","genre":"transit","desc":"架空の高速道路会社サイト。料金・ルート検索、交通情報、SA・PAの案内。日英切り替え。","url":"","path":"nerco/NERCO.html","tags":["架空","道路"],"color":"#00916e","visible":true,"featured":false,"image":"images/nerco.jpg"},{"id":"haneda","name":"羽田3D散歩","mark":"HD","genre":"transit","desc":"羽田空港第3ターミナルを1人称で歩ける3D。出発ロビーから展望デッキまで。","url":"","path":"haneda/","tags":["3D","空港"],"color":"#3d5a80","visible":true,"featured":false,"image":"images/haneda.jpg"},{"id":"gacha-pvp","name":"ガチャPVP Fight","mark":"PV","genre":"web","desc":"Minecraft PVPサーバーの公式サイト。お知らせ、ランキング、残高確認。","url":"","path":"gacha-pvp/","tags":["Minecraft"],"color":"#4a4e69","visible":true,"featured":false,"image":"images/gacha-pvp.jpg"}]}</script>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var qa = function(sel, el){ return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
+var DRAFT_KEY = "portal-draft", AUTH_KEY = "portal-auth", TOKEN_KEY = "portal-gh-token";
+var PUB = null;      // 公開中（読み込んだ）データ
+var D = null;        // 編集中のデータ
+var cur = 0;         // 選択中の作品
+var savedJSON = "";  // 最後に公開・書き出した内容
+
+/* ---------- SHA-256（crypto.subtle が使えない環境でも動くよう自前で計算） ---------- */
+function sha256(str){
+  var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var b = new TextEncoder().encode(str), l = b.length;
+  var n = ((l + 9 + 63) >> 6) << 6, m = new Uint8Array(n);
+  m.set(b); m[l] = 0x80;
+  var bits = l * 8; m[n-4] = bits >>> 24; m[n-3] = (bits >>> 16) & 255; m[n-2] = (bits >>> 8) & 255; m[n-1] = bits & 255;
+  m[n-5] = Math.floor(l / 0x20000000) & 255;
+  var w = new Array(64);
+  function r(x, k){ return (x >>> k) | (x << (32 - k)); }
+  for(var o = 0; o < n; o += 64){
+    for(var i = 0; i < 16; i++) w[i] = (m[o+i*4] << 24) | (m[o+i*4+1] << 16) | (m[o+i*4+2] << 8) | m[o+i*4+3];
+    for(i = 16; i < 64; i++){
+      var s0 = r(w[i-15], 7) ^ r(w[i-15], 18) ^ (w[i-15] >>> 3), s1 = r(w[i-2], 17) ^ r(w[i-2], 19) ^ (w[i-2] >>> 10);
+      w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0;
+    }
+    var a=H[0],bb=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(i = 0; i < 64; i++){
+      var t1 = (h + (r(e,6) ^ r(e,11) ^ r(e,25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+      var t2 = ((r(a,2) ^ r(a,13) ^ r(a,22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0;
+      h=g; g=f; f=e; e=(d + t1) | 0; d=c; c=bb; bb=a; a=(t1 + t2) | 0;
+    }
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  return H.map(function(x){ return ("00000000" + (x >>> 0).toString(16)).slice(-8); }).join("");
+}
+
+/* ---------- 共通 ---------- */
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function toast(msg){ var t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function(){ t.classList.remove("on"); }, 2600); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function fallback(){ try{ return JSON.parse($("fallback").textContent); }catch(e){ return {settings:{}, sites:[]}; } }
+function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} return null; }
+function ss(k, v){ try{ if(v === undefined) return sessionStorage.getItem(k); if(v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); }catch(e){} return null; }
+function fix(d){
+  d = d || {}; d.settings = d.settings || {}; d.sites = Array.isArray(d.sites) ? d.sites : [];
+  var s = d.settings; s.github = s.github || {}; s.genres = Array.isArray(s.genres) ? s.genres : [];
+  if(!s.github.branch) s.github.branch = "main";
+  if(!s.github.path) s.github.path = "sites.json";
+  d.sites.forEach(function(x, i){ if(!x.id) x.id = "site-" + Date.now().toString(36) + i; if(x.visible === undefined) x.visible = true; if(!Array.isArray(x.tags)) x.tags = []; });
+  return d;
+}
+function json(d){ return JSON.stringify(d, null, 2) + "\n"; }
+function linkOf(s){
+  if(s.url && s.url.trim()) return s.url.trim();
+  var p = (s.path || "").trim(); if(!p) return "";
+  if(/^https?:\/\//i.test(p)) return p;
+  var b = (D.settings.baseUrl || "").trim();
+  if(b) return b.replace(/\/+$/, "") + "/" + p.replace(/^\/+/, "");
+  return p;
+}
+function absLink(u){ try{ return new URL(u, location.href).href; }catch(e){ return u; } }
+function genreName(id){ var g = D.settings.genres.filter(function(x){ return x.id === id; })[0]; return g ? g.name : (id || "未設定"); }
+
+/* ---------- ログイン ---------- */
+function expectedHash(){ return ((PUB && PUB.settings && PUB.settings.passHash) || fallback().settings.passHash || "").toLowerCase(); }
+$("lform").addEventListener("submit", function(e){
+  e.preventDefault();
+  var h = sha256($("pw").value);
+  if(h === expectedHash()){ ss(AUTH_KEY, h); enter(); }
+  else{ $("lerr").textContent = "パスワードが違います。"; var b = $("lform"); b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); $("pw").select(); }
+});
+$("logout").onclick = function(){ ss(AUTH_KEY, null); location.reload(); };
+
+/* ---------- 読み込み ---------- */
+function loadPublic(){
+  return fetch("sites.json", {cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .catch(function(){ return fallback(); }).then(function(d){ PUB = fix(d); });
+}
+function enter(){
+  $("login").classList.add("hide"); $("app").classList.remove("hide");
+  var dr = null; try{ dr = JSON.parse(ls(DRAFT_KEY) || "null"); }catch(e){}
+  savedJSON = json(PUB);
+  if(dr && dr.sites && json(fix(dr)) !== savedJSON){ D = fix(dr); $("draftBanner").classList.remove("hide"); }
+  else D = clone(PUB);
+  guessRepo();
+  renderAll(); status();
+}
+$("discardDraft").onclick = function(){ D = clone(PUB); ls(DRAFT_KEY, null); $("draftBanner").classList.add("hide"); cur = 0; renderAll(); status(); toast("公開中の内容に戻しました"); };
+
+/* GitHub Pages で開いているなら、URLからユーザー名とリポジトリ名を推測 */
+function guessRepo(){
+  var g = D.settings.github, h = location.hostname, m = /^([^.]+)\.github\.io$/i.exec(h);
+  if(!m) { $("baseGuess").textContent = ""; return; }
+  var owner = m[1], seg = location.pathname.split("/").filter(Boolean);
+  var repo = (seg.length > 1) ? seg[0] : (owner + ".github.io");
+  if(!g.owner) g.owner = owner;
+  if(!g.repo) g.repo = repo;
+  var base = location.origin + "/" + (seg.length > 1 ? seg[0] + "/" : "");
+  $("baseGuess").innerHTML = 'このページのURLから見ると、同じリポジトリなら <code>' + esc(base) + '</code> です。';
+}
+
+/* ---------- 変更の記録 ---------- */
+var tSave;
+function changed(){
+  clearTimeout(tSave);
+  tSave = setTimeout(function(){ ls(DRAFT_KEY, json(D)); }, 250);
+  status();
+}
+function status(){
+  var dirty = json(D) !== savedJSON, el = $("state");
+  el.className = "pill " + (dirty ? "dirty" : "ok");
+  el.textContent = dirty ? "未公開の変更あり（下書きは自動保存）" : "公開中の内容と同じ";
+}
+addEventListener("beforeunload", function(){ if(D) ls(DRAFT_KEY, json(D)); });
+
+/* ---------- タブ ---------- */
+qa(".tab").forEach(function(t){
+  t.onclick = function(){
+    qa(".tab").forEach(function(x){ x.setAttribute("aria-selected", x === t); });
+    qa("main.app>section").forEach(function(s){ s.classList.toggle("hide", s.getAttribute("data-p") !== t.getAttribute("data-t")); });
+    if(t.getAttribute("data-t") === "site") renderLinks();
+  };
+});
+
+function renderAll(){ renderItems(); renderEditor(); renderSite(); renderGenres(); renderGh(); }
+
+/* ---------- 作品一覧 ---------- */
+var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+var EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/></svg>';
+var GRIP = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+function renderItems(){
+  var f = $("filter").value.trim().toLowerCase();
+  $("items").innerHTML = D.sites.map(function(s, i){
+    if(f && (s.name + " " + (s.desc || "") + " " + (s.path || "")).toLowerCase().indexOf(f) < 0) return "";
+    return '<li class="item' + (i === cur ? " sel" : "") + (s.visible === false ? " hid" : "") + '" data-i="' + i + '" draggable="true">'
+      + '<span class="handle" title="ドラッグで並べ替え">' + GRIP + '</span>'
+      + '<span class="dot" style="background:' + esc(s.color || "#777") + '">' + esc((s.mark || "").slice(0, 3)) + '</span>'
+      + '<span class="iname"><b>' + esc(s.name || "（名前なし）") + '</b><small>' + esc(genreName(s.genre)) + (s.featured ? " ・ピックアップ" : "") + (linkOf(s) ? "" : '<span class="nourl">URLなし</span>') + '</small></span>'
+      + '<button class="eye" data-eye="' + i + '" title="' + (s.visible === false ? "非表示中（押すと表示）" : "表示中（押すと非表示）") + '">' + (s.visible === false ? EYE_OFF : EYE) + '</button></li>';
+  }).join("") || '<li class="hint" style="padding:10px">見つかりません</li>';
+}
+$("filter").oninput = renderItems;
+$("items").addEventListener("click", function(e){
+  var eye = e.target.closest("[data-eye]");
+  if(eye){ var s = D.sites[+eye.getAttribute("data-eye")]; s.visible = s.visible === false; changed(); renderItems(); if(+eye.getAttribute("data-eye") === cur) renderEditor(); return; }
+  var li = e.target.closest(".item"); if(!li) return;
+  cur = +li.getAttribute("data-i"); renderItems(); renderEditor();
+  if(innerWidth <= 860) $("editor").scrollIntoView({behavior:"smooth", block:"start"});
+});
+/* ドラッグで並べ替え */
+var dragI = -1;
+$("items").addEventListener("dragstart", function(e){ var li = e.target.closest(".item"); if(!li) return; dragI = +li.getAttribute("data-i"); li.classList.add("drag"); e.dataTransfer.effectAllowed = "move"; try{ e.dataTransfer.setData("text/plain", String(dragI)); }catch(x){} });
+$("items").addEventListener("dragend", function(){ dragI = -1; qa(".item").forEach(function(x){ x.classList.remove("drag", "over"); }); });
+$("items").addEventListener("dragover", function(e){ var li = e.target.closest(".item"); if(!li || dragI < 0) return; e.preventDefault(); qa(".item.over").forEach(function(x){ x.classList.remove("over"); }); li.classList.add("over"); });
+$("items").addEventListener("drop", function(e){
+  var li = e.target.closest(".item"); if(!li || dragI < 0) return; e.preventDefault();
+  var to = +li.getAttribute("data-i"); move(dragI, to);
+});
+function move(from, to){
+  if(from === to || to < 0 || to >= D.sites.length) return;
+  var sel = D.sites[cur], it = D.sites.splice(from, 1)[0];
+  D.sites.splice(to, 0, it);
+  cur = D.sites.indexOf(sel);
+  changed(); renderItems(); renderEditor();
+}
+$("addBtn").onclick = function(){
+  var g = D.settings.genres[0];
+  D.sites.push({ id:"site-" + Date.now().toString(36), name:"新しい作品", mark:"NEW", genre:g ? g.id : "", desc:"", url:"", path:"", tags:[], color:PALETTE[D.sites.length % PALETTE.length], visible:true, featured:false });
+  cur = D.sites.length - 1; $("filter").value = ""; changed(); renderItems(); renderEditor();
+  var n = document.querySelector('#editor [data-k="name"]'); if(n){ n.focus(); n.select(); }
+};
+
+/* ---------- 作品の編集 ---------- */
+var PALETTE = ["#e4572e","#f2a541","#2a9d5c","#0077b6","#6c4ab6","#c2185b","#14396a","#3d5a80","#00916e","#b23a48","#22223b","#5f0f40"];
+function renderEditor(){
+  var s = D.sites[cur], ed = $("editor");
+  if(!s){ ed.innerHTML = '<p class="sub">作品がありません。「追加」から作ってください。</p>'; return; }
+  var gopts = D.settings.genres.map(function(g){ return '<option value="' + esc(g.id) + '"' + (g.id === s.genre ? " selected" : "") + '>' + esc(g.name) + '</option>'; }).join("");
+  if(s.genre && !D.settings.genres.some(function(g){ return g.id === s.genre; })) gopts += '<option selected value="' + esc(s.genre) + '">' + esc(s.genre) + '（未登録）</option>';
+  ed.innerHTML =
+    '<div class="edhead"><span class="dot" id="edDot" style="background:' + esc(s.color || "#777") + '">' + esc((s.mark || "").slice(0, 3)) + '</span><h2 id="edName">' + esc(s.name) + '</h2><span class="hint">' + (cur + 1) + ' / ' + D.sites.length + '</span></div>'
+    + '<div class="two"><label class="f"><span>作品名</span><input type="text" data-k="name" value="' + esc(s.name) + '"></label>'
+    + '<label class="f"><span>ジャンル</span><select data-k="genre">' + gopts + '</select></label></div>'
+    + '<label class="f"><span>説明</span><textarea data-k="desc">' + esc(s.desc) + '</textarea></label>'
+    + '<label class="f"><span>URL（ここに入れたURLが最優先）</span><input type="url" data-k="url" value="' + esc(s.url) + '" placeholder="https://..."></label>'
+    + '<label class="f"><span>パス（URLが空のときに使う）</span><input type="text" data-k="path" value="' + esc(s.path) + '" placeholder="例: pingpong/"><div class="hint">基準URL（サイト設定）＋このパスで移動します。</div></label>'
+    + '<div class="eff" id="eff"></div>'
+    + '<div class="f" style="margin-bottom:14px"><span style="display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:5px">カードの画像</span><div class="imgrow"><div class="thumb" id="thumb"></div><div class="imgside">'
+    + '<input type="text" data-k="image" value="' + esc(String(s.image || "").indexOf("data:") === 0 ? "（このファイルに埋め込んだ画像）" : s.image) + '" placeholder="images/作品.jpg または https://..."' + (String(s.image || "").indexOf("data:") === 0 ? " readonly" : "") + '>'
+    + '<div class="grow"><button type="button" class="btn" id="imgPick">画像をえらぶ</button><button type="button" class="btn" id="imgClear"' + (s.image ? "" : " disabled") + '>画像を外す</button></div>'
+    + '<div class="hint" id="imgHint">画像がないときは、色と文字のカードになります。えらんだ画像は 16:9 に切り取って小さくします。</div></div></div></div>'
+    + '<div class="two"><label class="f"><span>タグ（読点かカンマで区切る）</span><input type="text" data-k="tags" value="' + esc((s.tags || []).join("、")) + '"></label>'
+    + '<label class="f"><span>カードの文字（英数字2〜3字）</span><input type="text" data-k="mark" maxlength="3" value="' + esc(s.mark) + '"></label></div>'
+    + '<label class="f"><span>カードの色</span><div class="swatches">' + PALETTE.map(function(c){ return '<button type="button" class="sw' + (c.toLowerCase() === String(s.color).toLowerCase() ? " on" : "") + '" data-c="' + c + '" style="background:' + c + '" title="' + c + '"></button>'; }).join("") + '<input type="color" data-k="color" value="' + esc(/^#[0-9a-f]{6}$/i.test(s.color) ? s.color : "#777777") + '"></div></label>'
+    + '<div class="checks">'
+    + '<label class="ck"><input type="checkbox" data-k="visible"' + (s.visible !== false ? " checked" : "") + '>まとめサイトに表示</label>'
+    + '<label class="ck"><input type="checkbox" data-k="featured"' + (s.featured ? " checked" : "") + '>ピックアップに出す</label>'
+    + '<label class="ck"><input type="checkbox" data-k="isNew"' + (s.isNew ? " checked" : "") + '>NEW の印</label>'
+    + '<label class="ck"><input type="checkbox" data-k="newTab"' + (s.newTab ? " checked" : "") + '>新しいタブで開く</label>'
+    + '</div>'
+    + '<div class="actions">'
+    + '<button class="btn" id="upBtn"' + (cur === 0 ? " disabled" : "") + '>上へ</button>'
+    + '<button class="btn" id="downBtn"' + (cur === D.sites.length - 1 ? " disabled" : "") + '>下へ</button>'
+    + '<button class="btn" id="dupBtn">複製</button>'
+    + '<span class="sp"></span>'
+    + '<button class="btn danger" id="delBtn">削除</button></div>';
+  eff();
+  qa("[data-k]", ed).forEach(function(el){
+    el.addEventListener(el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input", function(){
+      var k = el.getAttribute("data-k");
+      if(el.type === "checkbox") s[k] = el.checked;
+      else if(k === "tags") s.tags = el.value.split(/[、,，]/).map(function(x){ return x.trim(); }).filter(Boolean);
+      else s[k] = el.value;
+      if(k === "color"){ qa(".sw", ed).forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-c").toLowerCase() === el.value.toLowerCase()); }); }
+      if(k === "name") $("edName").textContent = s.name;
+      if(k === "color" || k === "mark"){ $("edDot").style.background = s.color; $("edDot").textContent = (s.mark || "").slice(0, 3); }
+      if(k === "url" || k === "path") eff();
+      if(k === "image") thumb();
+      changed(); renderItems();
+    });
+  });
+  thumb();
+  $("imgPick").onclick = function(){ $("imgIn").click(); };
+  $("imgClear").onclick = function(){ s.image = ""; changed(); renderEditor(); };
+  qa(".sw", ed).forEach(function(b){ b.onclick = function(){ s.color = b.getAttribute("data-c"); changed(); renderItems(); renderEditor(); }; });
+  $("upBtn").onclick = function(){ move(cur, cur - 1); };
+  $("downBtn").onclick = function(){ move(cur, cur + 1); };
+  $("dupBtn").onclick = function(){ var c = clone(s); c.id = "site-" + Date.now().toString(36); c.name += "（コピー）"; D.sites.splice(cur + 1, 0, c); cur++; changed(); renderItems(); renderEditor(); };
+  var del = $("delBtn");
+  del.onclick = function(){
+    if(!del.classList.contains("armed")){ del.classList.add("armed"); del.textContent = "もう一度押すと削除"; setTimeout(function(){ if(del.isConnected){ del.classList.remove("armed"); del.textContent = "削除"; } }, 3000); return; }
+    D.sites.splice(cur, 1); cur = Math.max(0, Math.min(cur, D.sites.length - 1)); changed(); renderItems(); renderEditor(); toast("削除しました（公開するまでは「公開中の内容に戻す」で戻せます）");
+  };
+}
+var tmpImg = {};  // GitHubへ上げた直後（まだ公開に出ていない）画像の見本
+function thumb(){
+  var s = D.sites[cur], el = $("thumb"); if(!el) return;
+  var src = tmpImg[s.id + "|" + s.image] || s.image;
+  el.innerHTML = src ? '<img src="' + esc(src) + '" alt="" onerror="this.parentNode.textContent=\'読み込めません\'">' : "画像なし";
+}
+function shrink(file){
+  return new Promise(function(ok, ng){
+    var u = URL.createObjectURL(file), im = new Image();
+    im.onload = function(){
+      var W = 960, H = 540, c = document.createElement("canvas"); c.width = W; c.height = H;
+      var r = Math.max(W / im.width, H / im.height), w = im.width * r, h = im.height * r;
+      var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+      URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", 0.82));
+    };
+    im.onerror = function(){ URL.revokeObjectURL(u); ng(new Error("画像として読めません")); };
+    im.src = u;
+  });
+}
+$("imgIn").onchange = function(){
+  var f = this.files[0], s = D.sites[cur]; this.value = ""; if(!f || !s) return;
+  var hint = $("imgHint"); hint.textContent = "画像を準備中…";
+  shrink(f).then(function(data){
+    var g = gh(), tk = $("token").value.trim();
+    if(!(g.owner && g.repo && tk)){
+      s.image = data; changed(); renderEditor(); renderItems();
+      $("imgHint").textContent = "画像を sites.json の中に埋め込みました。GitHub連携を設定すると、画像は images フォルダに別ファイルで保存されます。";
+      return;
+    }
+    var dir = g.path.indexOf("/") >= 0 ? g.path.slice(0, g.path.lastIndexOf("/") + 1) : "";
+    var rel = "images/" + String(s.id).replace(/[^\w-]/g, "") + ".jpg", full = dir + rel;
+    var p = "/repos/" + encodeURIComponent(g.owner) + "/" + encodeURIComponent(g.repo) + "/contents/" + full.split("/").map(encodeURIComponent).join("/");
+    hint.textContent = "GitHubへ画像を送っています…";
+    api(p + "?ref=" + encodeURIComponent(g.branch)).then(function(x){ return x.sha; }, function(e){ if(e.status === 404) return null; throw e; })
+      .then(function(sha){
+        var body = {message:"画像を更新: " + s.name, content:data.split(",")[1], branch:g.branch}; if(sha) body.sha = sha;
+        return api(p, {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+      }).then(function(){
+        s.image = rel; tmpImg[s.id + "|" + rel] = data; changed(); renderEditor(); renderItems();
+        $("imgHint").textContent = "GitHub の " + full + " に画像を保存しました。最後に「GitHubへ保存」も押してください（1分ほどで反映）。";
+      }).catch(function(e){ $("imgHint").textContent = "GitHubへ送れませんでした: " + errText(e); });
+  }).catch(function(e){ hint.textContent = e.message; });
+};
+function eff(){
+  var s = D.sites[cur], u = linkOf(s), el = $("eff"); if(!el) return;
+  if(!u){ el.className = "eff none"; el.innerHTML = "<span>移動先がありません。URLかパスを入れてください（このままだと「URL未設定」と表示されます）。</span>"; return; }
+  el.className = "eff"; el.innerHTML = '<span>' + esc(absLink(u)) + '</span><a class="btn" href="' + esc(u) + '" target="_blank" rel="noopener">開いて確認</a>';
+}
+
+/* ---------- サイト設定 ---------- */
+function renderSite(){
+  qa("[data-s]").forEach(function(el){
+    var k = el.getAttribute("data-s"); el.value = D.settings[k] || "";
+    el.oninput = function(){ D.settings[k] = el.value.trim() === "" ? "" : el.value; changed(); if(k === "baseUrl"){ eff(); renderItems(); renderLinks(); } };
+  });
+}
+function renderLinks(){
+  $("linkTable").innerHTML = '<tr><th>作品</th><th>移動先</th><th>表示</th></tr>' + D.sites.map(function(s){
+    var u = linkOf(s);
+    return '<tr><td>' + esc(s.name) + '</td><td class="u">' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(absLink(u)) + '</a>' : '<span style="color:var(--warn)">未設定</span>') + '</td><td>' + (s.visible === false ? "非表示" : "表示") + '</td></tr>';
+  }).join("");
+}
+function renderGenres(){
+  var G = D.settings.genres;
+  $("genreTable").innerHTML = '<tr><th>ID</th><th>表示名</th><th>作品数</th><th></th></tr>' + G.map(function(g, i){
+    var n = D.sites.filter(function(s){ return s.genre === g.id; }).length;
+    return '<tr><td><input type="text" data-gi="' + i + '" data-gk="id" value="' + esc(g.id) + '"></td><td><input type="text" data-gi="' + i + '" data-gk="name" value="' + esc(g.name) + '"></td><td>' + n + '</td>'
+      + '<td><div class="grow"><button class="btn" data-gu="' + i + '"' + (i === 0 ? " disabled" : "") + '>上へ</button><button class="btn danger" data-gd="' + i + '"' + (n ? ' disabled title="作品が入っているジャンルは消せません"' : "") + '>削除</button></div></td></tr>';
+  }).join("");
+}
+$("genreTable").addEventListener("input", function(e){
+  var el = e.target; if(!el.hasAttribute("data-gi")) return;
+  var g = D.settings.genres[+el.getAttribute("data-gi")], k = el.getAttribute("data-gk");
+  if(k === "id"){ var old = g.id, nv = el.value.trim().replace(/[^\w-]/g, ""); D.sites.forEach(function(s){ if(s.genre === old) s.genre = nv; }); g.id = nv; }
+  else g.name = el.value;
+  changed(); renderItems(); renderEditor();
+});
+$("genreTable").addEventListener("click", function(e){
+  var u = e.target.closest("[data-gu]"), d = e.target.closest("[data-gd]"), G = D.settings.genres;
+  if(u){ var i = +u.getAttribute("data-gu"); G.splice(i - 1, 0, G.splice(i, 1)[0]); }
+  else if(d){ G.splice(+d.getAttribute("data-gd"), 1); }
+  else return;
+  changed(); renderGenres(); renderEditor();
+});
+$("addGenre").onclick = function(){ D.settings.genres.push({id:"genre" + (D.settings.genres.length + 1), name:"新しいジャンル"}); changed(); renderGenres(); renderEditor(); };
+
+/* ---------- 書き出し・読み込み ---------- */
+function stamp(){ var d = new Date(); D.settings.updated = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+$("exportBtn").onclick = function(){
+  stamp();
+  var blob = new Blob([json(D)], {type:"application/json"}), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "sites.json"; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  ls(DRAFT_KEY, json(D)); status();
+  toast("sites.json を書き出しました。GitHubのリポジトリに上書きでアップロードしてください");
+};
+$("importBtn").onclick = function(){ $("fileIn").click(); };
+$("fileIn").onchange = function(){
+  var f = this.files[0]; if(!f) return;
+  f.text().then(function(t){
+    var d = JSON.parse(t); if(!d || !Array.isArray(d.sites)) throw new Error("sites がありません");
+    D = fix(d); cur = 0; changed(); renderAll(); toast("読み込みました（" + D.sites.length + "件）");
+  }).catch(function(e){ toast("読み込めませんでした: " + e.message); });
+  this.value = "";
+};
+
+/* ---------- GitHub ---------- */
+function gh(){ return D.settings.github; }
+function renderGh(){
+  qa("[data-g]").forEach(function(el){
+    var k = el.getAttribute("data-g"); el.value = gh()[k] || "";
+    el.oninput = function(){ gh()[k] = el.value.trim(); changed(); };
+  });
+  var tk = ss(TOKEN_KEY) || ls(TOKEN_KEY) || "";
+  $("token").value = tk; $("remember").checked = !!ls(TOKEN_KEY);
+}
+$("token").oninput = function(){ keepToken(); };
+$("remember").onchange = function(){ keepToken(); };
+function keepToken(){
+  var v = $("token").value.trim();
+  ss(TOKEN_KEY, v || null);
+  ls(TOKEN_KEY, $("remember").checked && v ? v : null);
+}
+function log(msg, cls){ $("ghLog").innerHTML = '<span class="' + (cls || "") + '">' + esc(msg) + '</span>'; }
+function api(path, opt){
+  var tk = $("token").value.trim();
+  opt = opt || {}; opt.headers = Object.assign({"Accept":"application/vnd.github+json"}, tk ? {"Authorization":"Bearer " + tk} : {}, opt.headers || {});
+  return fetch("https://api.github.com" + path, opt).then(function(r){
+    return r.text().then(function(t){ var j = null; try{ j = JSON.parse(t); }catch(e){} if(!r.ok){ var err = new Error((j && j.message) || ("HTTP " + r.status)); err.status = r.status; throw err; } return j; });
+  });
+}
+function need(){
+  var g = gh(), miss = [];
+  if(!g.owner) miss.push("ユーザー名"); if(!g.repo) miss.push("リポジトリ名"); if(!$("token").value.trim()) miss.push("トークン");
+  if(miss.length){ log(miss.join("・") + " を入れてください。", "err"); return false; }
+  return true;
+}
+function cpath(){ var g = gh(); return "/repos/" + encodeURIComponent(g.owner) + "/" + encodeURIComponent(g.repo) + "/contents/" + g.path.split("/").map(encodeURIComponent).join("/"); }
+function b64enc(s){ var b = new TextEncoder().encode(s), out = ""; for(var i = 0; i < b.length; i += 0x8000) out += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(out); }
+function b64dec(s){ var bin = atob(s.replace(/\s/g, "")), b = new Uint8Array(bin.length); for(var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return new TextDecoder().decode(b); }
+function errText(e){
+  if(e.status === 401) return "トークンが正しくないか、期限が切れています。";
+  if(e.status === 403) return "このトークンには書き込みの権限がありません（Contents: Read and write が必要）。";
+  if(e.status === 404) return "リポジトリかファイルが見つかりません。ユーザー名・リポジトリ名・パス・ブランチを確かめてください。トークンがそのリポジトリを選んでいない場合もこう出ます。";
+  if(e.status === 409) return "他の場所で同時に更新されました。もう一度保存してください。";
+  return e.message === "Failed to fetch" ? "GitHubにつながりませんでした。ネットワークを確かめてください。" : e.message;
+}
+$("ghTest").onclick = function(){
+  if(!need()) return; log("確認中…");
+  var g = gh();
+  api("/repos/" + encodeURIComponent(g.owner) + "/" + encodeURIComponent(g.repo)).then(function(r){
+    var p = r.permissions || {};
+    return api(cpath() + "?ref=" + encodeURIComponent(g.branch)).then(function(){ return "あり"; }, function(e){ if(e.status === 404) return "まだない（保存すると作られます）"; throw e; })
+      .then(function(f){ log("つながりました。リポジトリ: " + r.full_name + " / 書き込み権限: " + (p.push ? "あり" : "不明") + " / " + g.path + ": " + f, "ok"); });
+  }).catch(function(e){ log(errText(e), "err"); });
+};
+$("ghLoad").onclick = function(){
+  if(!need()) return; log("読み込み中…");
+  api(cpath() + "?ref=" + encodeURIComponent(gh().branch)).then(function(f){
+    var keep = clone(gh()), d = fix(JSON.parse(b64dec(f.content)));
+    d.settings.github = Object.assign({}, d.settings.github, {owner:keep.owner, repo:keep.repo, branch:keep.branch, path:keep.path});
+    D = d; PUB = clone(d); savedJSON = json(PUB); cur = 0; ls(DRAFT_KEY, null); $("draftBanner").classList.add("hide");
+    renderAll(); status(); log("GitHub の " + gh().path + " を読み込みました（" + D.sites.length + "件）。", "ok");
+  }).catch(function(e){ log(errText(e), "err"); });
+};
+function ghSave(){
+  if(!need()){ qa('.tab[data-t="gh"]')[0].click(); return; }
+  log("保存中…");
+  var g = gh(), ref = "?ref=" + encodeURIComponent(g.branch);
+  stamp();
+  var body = json(D);
+  api(cpath() + ref).then(function(f){ return f.sha; }, function(e){ if(e.status === 404) return null; throw e; })
+    .then(function(sha){
+      var p = {message:$("cmsg").value.trim() || "作品一覧を更新", content:b64enc(body), branch:g.branch};
+      if(sha) p.sha = sha;
+      return api(cpath(), {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(p)});
+    }).then(function(r){
+      PUB = clone(D); savedJSON = json(PUB); ls(DRAFT_KEY, null); $("draftBanner").classList.add("hide"); status();
+      var c = r && r.commit ? r.commit.sha.slice(0, 7) : "";
+      log("保存しました" + (c ? "（コミット " + c + "）" : "") + "。1分ほどでまとめサイトに反映されます。", "ok"); toast("GitHubへ保存しました");
+    }).catch(function(e){ log(errText(e), "err"); toast("保存できませんでした"); });
+}
+$("ghSave").onclick = ghSave;
+$("ghSaveTop").onclick = ghSave;
+addEventListener("keydown", function(e){ if((e.ctrlKey || e.metaKey) && e.key === "s" && D){ e.preventDefault(); ghSave(); } });
+
+/* ---------- パスワード ---------- */
+$("pwChange").onclick = function(){
+  var m = $("pwMsg"), o = $("pwOld").value, n = $("pwNew").value, n2 = $("pwNew2").value;
+  m.style.color = "var(--err)";
+  if(sha256(o) !== (D.settings.passHash || expectedHash())){ m.textContent = "今のパスワードが違います。"; return; }
+  if(n.length < 8){ m.textContent = "新しいパスワードは8文字以上にしてください。"; return; }
+  if(n !== n2){ m.textContent = "新しいパスワードが2回で違います。"; return; }
+  D.settings.passHash = sha256(n); changed();
+  $("pwOld").value = $("pwNew").value = $("pwNew2").value = "";
+  m.style.color = "var(--ok)"; m.textContent = "変えました。GitHubへ保存（または書き出してアップロード）すると、次から新しいパスワードになります。";
+};
+
+/* ---------- 開始 ---------- */
+loadPublic().then(function(){
+  if(ss(AUTH_KEY) && ss(AUTH_KEY) === expectedHash()) enter();
+  else $("pw").focus();
+});
+})();
+</script>
+</body>
+</html>

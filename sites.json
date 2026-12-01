@@ -1,7 +1,7 @@
 {
   "settings": {
     "title": "hasse lab",
-    "subtitle": "ゲーム、シミュレーター、ツールなど、これまでに作ったものをまとめています。",
+    "subtitle": "これまでに作ったものをまとめています。",
     "author": "hasse",
     "baseUrl": "",
     "github": {
@@ -125,6 +125,22 @@
       "image": "images/site-mx4mi128.jpg",
       "newTab": true,
       "isNew": false
+    },
+    {
+      "id": "site-mx4n3pwa",
+      "name": "スパイク・アリーナ",
+      "mark": "VB",
+      "genre": "game",
+      "desc": "バレーボールチームの1人になったような気分になれるゲームです。一人称で迫力◎",
+      "url": "https://hassesubchannel-lab.github.io/Spike-Arena",
+      "path": "",
+      "tags": [],
+      "color": "#00916e",
+      "visible": true,
+      "featured": true,
+      "image": "images/site-mx4n3pwa.jpg",
+      "isNew": false,
+      "newTab": true
     }
   ]
 }

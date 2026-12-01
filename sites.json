@@ -88,23 +88,6 @@
       "image": "images/quake-sim.jpg"
     },
     {
-      "id": "disaster-sim",
-      "name": "自然災害シミュレーター",
-      "mark": "DS",
-      "genre": "sim",
-      "desc": "地震・台風・線状降水帯を選んで再生する災害シミュレーター（試作）。",
-      "url": "",
-      "path": "disaster-sim/",
-      "tags": [
-        "防災",
-        "試作"
-      ],
-      "color": "#1d6f8f",
-      "visible": true,
-      "featured": false,
-      "image": "images/disaster-sim.jpg"
-    },
-    {
       "id": "piano",
       "name": "楽譜から演奏ピアノ",
       "mark": "PF",

@@ -50,12 +50,13 @@
       ],
       "color": "#14396a",
       "visible": true,
-      "featured": true
+      "featured": true,
+      "image": "images/pingpong.jpg"
     },
     {
       "id": "tennis",
       "name": "スピンラリー テニス",
-      "mark": "TN",
+      "mark": "TEN",
       "genre": "game",
       "desc": "卓球の物理をもとにした3Dテニス。ダブルス、4人オンライン、風、ミニゲームあり。",
       "url": "https://hassesubchannel-lab.github.io/Tennis-Ver3.0",
@@ -66,107 +67,16 @@
       ],
       "color": "#2a9d5c",
       "visible": true,
-      "featured": true
-    },
-    {
-      "id": "volleyball",
-      "name": "スパイクアリーナ",
-      "mark": "VB",
-      "genre": "game",
-      "desc": "1人称で選手1人を動かすバレーボール。ポジション自由配置、対戦・協力・観戦のオンライン。",
-      "url": "",
-      "path": "volleyball/",
-      "tags": [
-        "3D",
-        "オンライン"
-      ],
-      "color": "#f2a541",
-      "visible": true,
-      "featured": false
-    },
-    {
-      "id": "soccer",
-      "name": "キックオフ・スタジアム",
-      "mark": "FC",
-      "genre": "game",
-      "desc": "11対11のサッカー。中継カメラで全員を操作するモードと、1人称で1人を操作するモード。",
-      "url": "",
-      "path": "soccer/",
-      "tags": [
-        "3D"
-      ],
-      "color": "#3a7d44",
-      "visible": true,
-      "featured": false
-    },
-    {
-      "id": "bowling",
-      "name": "ストライク・レーン",
-      "mark": "BW",
-      "genre": "game",
-      "desc": "10フレーム制の3Dボウリング。CPU対戦、ふたりで交代、スペアの練習モード。",
-      "url": "",
-      "path": "bowling/",
-      "tags": [
-        "3D"
-      ],
-      "color": "#6c4ab6",
-      "visible": true,
-      "featured": false
-    },
-    {
-      "id": "race",
-      "name": "のりものグランプリ",
-      "mark": "GP",
-      "genre": "game",
-      "desc": "車・バイク・電車・飛行機・ボートなど6種類の乗り物で走る3Dレース。6コース。",
-      "url": "",
-      "path": "race/",
-      "tags": [
-        "3D"
-      ],
-      "color": "#d62246",
-      "visible": true,
-      "featured": false
-    },
-    {
-      "id": "action",
-      "name": "とびこえ100",
-      "mark": "JP",
-      "genre": "game",
-      "desc": "2D横スクロールのアクション。ジャンプ、ダッシュ、かべキックでステージを進みます。",
-      "url": "",
-      "path": "action/",
-      "tags": [
-        "2D"
-      ],
-      "color": "#ff8c42",
-      "visible": true,
-      "featured": false
-    },
-    {
-      "id": "ramen",
-      "name": "ラーメン屋シミュレーター",
-      "mark": "RM",
-      "genre": "sim",
-      "desc": "3Dでラーメン屋を経営。仕込み、茹で、盛り付け、接客、片付けまで自分の手で。",
-      "url": "",
-      "path": "ramen/",
-      "tags": [
-        "3D",
-        "経営"
-      ],
-      "color": "#c1440e",
-      "visible": true,
-      "featured": true
+      "featured": true,
+      "image": "images/tennis.jpg"
     },
     {
       "id": "quake-sim",
-      "name": "地震シミュレーター",
+      "name": "自然災害シミュレーター",
       "mark": "EQ",
       "genre": "sim",
       "desc": "過去の地震や想定地震を再生。震度分布、緊急地震速報、テレビ風の速報画面、津波まで。",
-      "url": "",
+      "url": "https://hassesubchannel-lab.github.io/Disaster-Sim",
       "path": "quake-sim/",
       "tags": [
         "防災",
@@ -174,7 +84,8 @@
       ],
       "color": "#b23a48",
       "visible": true,
-      "featured": true
+      "featured": true,
+      "image": "images/quake-sim.jpg"
     },
     {
       "id": "disaster-sim",
@@ -194,145 +105,19 @@
     },
     {
       "id": "piano",
-      "name": "ピアノ練習ツール",
+      "name": "楽譜から演奏ピアノ",
       "mark": "PF",
       "genre": "tool",
       "desc": "楽譜（PDF・MusicXML・MIDI）を読み込んで、落ちてくる音符で弾き方を見せます。",
-      "url": "",
+      "url": "https://hassesubchannel-lab.github.io/piano",
       "path": "piano/",
       "tags": [
         "音楽"
       ],
       "color": "#c2185b",
       "visible": true,
-      "featured": false
-    },
-    {
-      "id": "center-station",
-      "name": "中心駅さがし",
-      "mark": "CS",
-      "genre": "tool",
-      "desc": "参加者の最寄り駅から、みんなが集まりやすい中心の駅を探す幹事向けツール。",
-      "url": "",
-      "path": "center-station/",
-      "tags": [
-        "地図",
-        "幹事"
-      ],
-      "color": "#0077b6",
-      "visible": true,
-      "featured": false
-    },
-    {
-      "id": "bus-spots",
-      "name": "バス旅行 行き先アンケート",
-      "mark": "BS",
-      "genre": "tool",
-      "desc": "地図にピンと写真で行きたいスポットを集める、バス旅行の行き先希望ツール。",
-      "url": "",
-      "path": "bus-spots/",
-      "tags": [
-        "地図",
-        "幹事"
-      ],
-      "color": "#2b9348",
-      "visible": true,
-      "featured": false
-    },
-    {
-      "id": "ido-tanoshimi",
-      "name": "移動を楽しむ旅プラン",
-      "mark": "MV",
-      "genre": "tool",
-      "desc": "移動そのものを楽しむ旅の候補を出し、アリ／ナシで選んでいく研究用ツール（試作）。",
-      "url": "",
-      "path": "ido-tanoshimi/",
-      "tags": [
-        "研究",
-        "試作"
-      ],
-      "color": "#5f0f40",
-      "visible": true,
-      "featured": false
-    },
-    {
-      "id": "wrr",
-      "name": "WRR 世界旅客高速鉄道",
-      "mark": "WR",
-      "genre": "transit",
-      "desc": "架空の鉄道会社の公式サイト。路線、運賃、特急の案内。",
-      "url": "",
-      "path": "wrr/",
-      "tags": [
-        "架空",
-        "鉄道"
-      ],
-      "color": "#14396a",
-      "visible": true,
-      "featured": false
-    },
-    {
-      "id": "hasshahyo",
-      "name": "発車標シミュレーター WRR版",
-      "mark": "DP",
-      "genre": "transit",
-      "desc": "種別と行先を選んで駅の発車標を作れます。画像として保存も可能。",
-      "url": "",
-      "path": "hasshahyo/hasshahyo-wrr.html",
-      "tags": [
-        "架空",
-        "鉄道"
-      ],
-      "color": "#22223b",
-      "visible": true,
-      "featured": false
-    },
-    {
-      "id": "nerco",
-      "name": "NERCO 高速道路",
-      "mark": "NE",
-      "genre": "transit",
-      "desc": "架空の高速道路会社サイト。料金・ルート検索、交通情報、SA・PAの案内。日英切り替え。",
-      "url": "",
-      "path": "nerco/NERCO.html",
-      "tags": [
-        "架空",
-        "道路"
-      ],
-      "color": "#00916e",
-      "visible": true,
-      "featured": false
-    },
-    {
-      "id": "haneda",
-      "name": "羽田3D散歩",
-      "mark": "HD",
-      "genre": "transit",
-      "desc": "羽田空港第3ターミナルを1人称で歩ける3D。出発ロビーから展望デッキまで。",
-      "url": "",
-      "path": "haneda/",
-      "tags": [
-        "3D",
-        "空港"
-      ],
-      "color": "#3d5a80",
-      "visible": true,
-      "featured": false
-    },
-    {
-      "id": "gacha-pvp",
-      "name": "ガチャPVP Fight",
-      "mark": "PV",
-      "genre": "web",
-      "desc": "Minecraft PVPサーバーの公式サイト。お知らせ、ランキング、残高確認。",
-      "url": "",
-      "path": "gacha-pvp/",
-      "tags": [
-        "Minecraft"
-      ],
-      "color": "#4a4e69",
-      "visible": true,
-      "featured": false
+      "featured": false,
+      "image": "images/piano.jpg"
     }
   ]
 }

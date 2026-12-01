@@ -1,16 +1,16 @@
 {
   "settings": {
-    "title": "hamun works",
-    "subtitle": "ゲーム、シミュレーター、ツール、架空の鉄道と道路。これまでに作ったものをまとめています。",
-    "author": "hamun",
+    "title": "hasse lab",
+    "subtitle": "ゲーム、シミュレーター、ツールなど、これまでに作ったものをまとめています。",
+    "author": "hasse",
     "baseUrl": "",
     "github": {
-      "owner": "",
-      "repo": "",
+      "owner": "hassesubchannel-lab",
+      "repo": "home",
       "branch": "main",
       "path": "sites.json"
     },
-    "passHash": "5a93b1f5c9a668a0dc4c4c92d4baf382530edc21712135530663912b404c01af",
+    "passHash": "340b4d77b255b78cd45bb9caa40357a5badc6b92936a890e2365cb2d7b603c05",
     "genres": [
       {
         "id": "game",
@@ -32,7 +32,8 @@
         "id": "web",
         "name": "Webサイト"
       }
-    ]
+    ],
+    "updated": "2026-12-01"
   },
   "sites": [
     {
@@ -41,16 +42,15 @@
       "mark": "TT",
       "genre": "game",
       "desc": "1人称の3D卓球。回転を選んで打つリアルな物理で、CPU戦・練習・オンライン対戦ができます。",
-      "url": "",
-      "path": "pingpong/",
+      "url": "https://hassesubchannel-lab.github.io/Table-Tennis-Release-Ver26.1",
+      "path": "",
       "tags": [
         "3D",
         "オンライン"
       ],
-      "color": "#e4572e",
+      "color": "#14396a",
       "visible": true,
-      "featured": true,
-      "image": "images/pingpong.jpg"
+      "featured": true
     },
     {
       "id": "tennis",
@@ -58,7 +58,7 @@
       "mark": "TN",
       "genre": "game",
       "desc": "卓球の物理をもとにした3Dテニス。ダブルス、4人オンライン、風、ミニゲームあり。",
-      "url": "",
+      "url": "https://hassesubchannel-lab.github.io/Tennis-Ver3.0",
       "path": "tennis/",
       "tags": [
         "3D",
@@ -66,8 +66,7 @@
       ],
       "color": "#2a9d5c",
       "visible": true,
-      "featured": true,
-      "image": "images/tennis.jpg"
+      "featured": true
     },
     {
       "id": "volleyball",
@@ -83,8 +82,7 @@
       ],
       "color": "#f2a541",
       "visible": true,
-      "featured": false,
-      "image": "images/volleyball.jpg"
+      "featured": false
     },
     {
       "id": "soccer",
@@ -99,8 +97,7 @@
       ],
       "color": "#3a7d44",
       "visible": true,
-      "featured": false,
-      "image": "images/soccer.jpg"
+      "featured": false
     },
     {
       "id": "bowling",
@@ -115,8 +112,7 @@
       ],
       "color": "#6c4ab6",
       "visible": true,
-      "featured": false,
-      "image": "images/bowling.jpg"
+      "featured": false
     },
     {
       "id": "race",
@@ -131,8 +127,7 @@
       ],
       "color": "#d62246",
       "visible": true,
-      "featured": false,
-      "image": "images/race.jpg"
+      "featured": false
     },
     {
       "id": "action",
@@ -147,8 +142,7 @@
       ],
       "color": "#ff8c42",
       "visible": true,
-      "featured": false,
-      "image": "images/action.jpg"
+      "featured": false
     },
     {
       "id": "ramen",
@@ -164,8 +158,7 @@
       ],
       "color": "#c1440e",
       "visible": true,
-      "featured": true,
-      "image": "images/ramen.jpg"
+      "featured": true
     },
     {
       "id": "quake-sim",
@@ -181,8 +174,7 @@
       ],
       "color": "#b23a48",
       "visible": true,
-      "featured": true,
-      "image": "images/quake-sim.jpg"
+      "featured": true
     },
     {
       "id": "disaster-sim",
@@ -198,8 +190,7 @@
       ],
       "color": "#1d6f8f",
       "visible": true,
-      "featured": false,
-      "image": "images/disaster-sim.jpg"
+      "featured": false
     },
     {
       "id": "piano",
@@ -214,8 +205,7 @@
       ],
       "color": "#c2185b",
       "visible": true,
-      "featured": false,
-      "image": "images/piano.jpg"
+      "featured": false
     },
     {
       "id": "center-station",
@@ -231,8 +221,7 @@
       ],
       "color": "#0077b6",
       "visible": true,
-      "featured": false,
-      "image": "images/center-station.jpg"
+      "featured": false
     },
     {
       "id": "bus-spots",
@@ -248,8 +237,7 @@
       ],
       "color": "#2b9348",
       "visible": true,
-      "featured": false,
-      "image": "images/bus-spots.jpg"
+      "featured": false
     },
     {
       "id": "ido-tanoshimi",
@@ -265,8 +253,7 @@
       ],
       "color": "#5f0f40",
       "visible": true,
-      "featured": false,
-      "image": "images/ido-tanoshimi.jpg"
+      "featured": false
     },
     {
       "id": "wrr",
@@ -282,8 +269,7 @@
       ],
       "color": "#14396a",
       "visible": true,
-      "featured": false,
-      "image": "images/wrr.jpg"
+      "featured": false
     },
     {
       "id": "hasshahyo",
@@ -299,8 +285,7 @@
       ],
       "color": "#22223b",
       "visible": true,
-      "featured": false,
-      "image": "images/hasshahyo.jpg"
+      "featured": false
     },
     {
       "id": "nerco",
@@ -316,8 +301,7 @@
       ],
       "color": "#00916e",
       "visible": true,
-      "featured": false,
-      "image": "images/nerco.jpg"
+      "featured": false
     },
     {
       "id": "haneda",
@@ -333,8 +317,7 @@
       ],
       "color": "#3d5a80",
       "visible": true,
-      "featured": false,
-      "image": "images/haneda.jpg"
+      "featured": false
     },
     {
       "id": "gacha-pvp",
@@ -349,8 +332,7 @@
       ],
       "color": "#4a4e69",
       "visible": true,
-      "featured": false,
-      "image": "images/gacha-pvp.jpg"
+      "featured": false
     }
   ]
 }

@@ -51,7 +51,9 @@
       "color": "#14396a",
       "visible": true,
       "featured": true,
-      "image": "images/pingpong.jpg"
+      "image": "images/pingpong.jpg",
+      "isNew": false,
+      "newTab": true
     },
     {
       "id": "tennis",
@@ -68,7 +70,8 @@
       "color": "#2a9d5c",
       "visible": true,
       "featured": true,
-      "image": "images/tennis.jpg"
+      "image": "images/tennis.jpg",
+      "newTab": true
     },
     {
       "id": "quake-sim",
@@ -84,8 +87,9 @@
       ],
       "color": "#b23a48",
       "visible": true,
-      "featured": true,
-      "image": "images/quake-sim.jpg"
+      "featured": false,
+      "image": "images/quake-sim.jpg",
+      "newTab": true
     },
     {
       "id": "piano",
@@ -98,10 +102,28 @@
       "tags": [
         "音楽"
       ],
-      "color": "#c2185b",
+      "color": "#e4572e",
       "visible": true,
       "featured": false,
-      "image": "images/piano.jpg"
+      "image": "images/piano.jpg",
+      "isNew": true,
+      "newTab": true
+    },
+    {
+      "id": "site-mx4mi128",
+      "name": "ラーメン屋シュミレーター",
+      "mark": "RMN",
+      "genre": "sim",
+      "desc": "ラーメン屋で働く自由度の高いゲームです。\n最初は醤油ラーメン。お金をためてたくさんお店を拡張しよう",
+      "url": "https://hassesubchannel-lab.github.io/Ramen",
+      "path": "ramen",
+      "tags": [],
+      "color": "#f2a541",
+      "visible": true,
+      "featured": false,
+      "image": "images/site-mx4mi128.jpg",
+      "newTab": true,
+      "isNew": false
     }
   ]
 }

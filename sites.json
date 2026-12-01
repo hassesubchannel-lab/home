@@ -71,39 +71,6 @@
       "image": "images/tennis.jpg"
     },
     {
-      "id": "quake-sim",
-      "name": "自然災害シミュレーター",
-      "mark": "EQ",
-      "genre": "sim",
-      "desc": "過去の地震や想定地震を再生。震度分布、緊急地震速報、テレビ風の速報画面、津波まで。",
-      "url": "https://hassesubchannel-lab.github.io/Disaster-Sim",
-      "path": "quake-sim/",
-      "tags": [
-        "防災",
-        "地図"
-      ],
-      "color": "#b23a48",
-      "visible": true,
-      "featured": true,
-      "image": "images/quake-sim.jpg"
-    },
-    {
-      "id": "disaster-sim",
-      "name": "自然災害シミュレーター",
-      "mark": "DS",
-      "genre": "sim",
-      "desc": "地震・台風・線状降水帯を選んで再生する災害シミュレーター（試作）。",
-      "url": "",
-      "path": "disaster-sim/",
-      "tags": [
-        "防災",
-        "試作"
-      ],
-      "color": "#1d6f8f",
-      "visible": true,
-      "featured": false
-    },
-    {
       "id": "piano",
       "name": "楽譜から演奏ピアノ",
       "mark": "PF",
@@ -118,6 +85,19 @@
       "visible": true,
       "featured": false,
       "image": "images/piano.jpg"
+    },
+    {
+      "id": "site-mx4gn976",
+      "name": "自然災害シュミレーター",
+      "mark": "NEW",
+      "genre": "sim",
+      "desc": "地震、台風、線状降水帯のシュミレーターです。\n地震が特に力を入れており、NHK風の画面や緊急地震速報の計算などを行っています",
+      "url": "https://hassesubchannel-lab.github.io/Disaster-Sim/",
+      "path": "",
+      "tags": [],
+      "color": "#0077b6",
+      "visible": true,
+      "featured": false
     }
   ]
 }

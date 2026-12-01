@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hamun works</title>
+<title>&#8203;</title>
 <meta name="description" content="hamunが作ったゲーム・シミュレーター・ツール・Webサイトのまとめ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,14 +144,36 @@ footer .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .reveal{opacity:0;transform:translateY(10px);animation:rv .5s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes rv{to{opacity:1;transform:none}}
+.wait #title,.wait #subtitle,.wait #eyebrow,.wait #brandName,.wait #stats{visibility:hidden}
 </style>
+<script>
+/* 前に開いたときの名前を先に出す（sites.json を読み終わるまでの一瞬に古い名前が出ないように） */
+(function(){
+  document.documentElement.classList.add("wait");
+  try{
+    var h = JSON.parse(localStorage.getItem("portal-head") || "null");
+    if(h && h.title){
+      document.title = h.title;
+      document.addEventListener("DOMContentLoaded", function(){
+        if(!document.documentElement.classList.contains("wait")) return;
+        document.getElementById("title").textContent = h.title;
+        document.getElementById("brandName").textContent = h.title;
+        document.getElementById("subtitle").textContent = h.subtitle || "";
+        document.getElementById("eyebrow").textContent = h.eyebrow || "Portfolio";
+        document.documentElement.classList.remove("wait");
+      });
+    }
+  }catch(e){}
+  setTimeout(function(){ document.documentElement.classList.remove("wait"); }, 3000);
+})();
+</script>
 </head>
 <body>
 <header class="top" id="top">
   <div class="wrap bar">
     <a class="brand" href="./">
       <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7v7H4zM13 11h7v7h-7z"/></svg></span>
-      <span id="brandName">hamun works</span>
+      <span id="brandName"></span>
     </a>
     <span class="sp"></span>
     <button class="iconbtn" id="themeBtn" aria-label="表示の明るさを切り替え" title="明るさの切り替え">
@@ -162,8 +184,8 @@ footer .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
 
 <main>
   <div class="wrap hero">
-    <div class="eyebrow" id="eyebrow">Portfolio</div>
-    <h1 id="title">hamun works</h1>
+    <div class="eyebrow" id="eyebrow">&nbsp;</div>
+    <h1 id="title">&nbsp;</h1>
     <p class="lead" id="subtitle"></p>
     <div class="stats" id="stats"></div>
     <div class="notice" id="notice"></div>
@@ -327,6 +349,7 @@ footer .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
     $("stats").innerHTML = s;
     $("copy").textContent = "© " + new Date().getFullYear() + " " + (st.author || "");
     $("updated").textContent = st.updated ? "最終更新 " + st.updated : "";
+    document.documentElement.classList.remove("wait");
   }
 
   $("chips").addEventListener("click", function(e){
@@ -355,7 +378,7 @@ footer .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
     try{ var dr = JSON.parse(localStorage.getItem("portal-draft") || "null"); if(dr && dr.sites){ start(dr, "プレビュー表示中です（admin.html の下書き）。公開中の内容ではありません。"); return; } }catch(e){}
   }
   fetch("sites.json", {cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(d){ start(d); })
+    .then(function(d){ start(d); try{ localStorage.setItem("portal-head", JSON.stringify({title:d.settings.title, subtitle:d.settings.subtitle, eyebrow:d.settings.eyebrow})); }catch(e){} })
     .catch(function(){ start(fallback()); });
 })();
 </script>

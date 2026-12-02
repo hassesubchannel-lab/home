@@ -33,7 +33,7 @@
         "name": "Webサイト"
       }
     ],
-    "updated": "2026-12-01",
+    "updated": "2026-12-02",
     "eyebrow": "Memoria"
   },
   "sites": [
@@ -140,6 +140,22 @@
       "featured": true,
       "image": "images/site-mx4n3pwa.jpg",
       "isNew": false,
+      "newTab": true
+    },
+    {
+      "id": "site-mx5ix4pk",
+      "name": "タイプラッシュ",
+      "mark": "TY",
+      "genre": "game",
+      "desc": "タイピングを極めるためのタイピングゲームです。\nタイピングだけでなく、地名や高速道路、駅名も極めれます",
+      "url": "https://hassesubchannel-lab.github.io/Typing",
+      "path": "",
+      "tags": [],
+      "color": "#2a9d5c",
+      "visible": true,
+      "featured": false,
+      "image": "images/site-mx5ix4pk.jpg",
+      "isNew": true,
       "newTab": true
     }
   ]

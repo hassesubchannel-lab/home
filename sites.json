@@ -33,7 +33,7 @@
         "name": "Webサイト"
       }
     ],
-    "updated": "2026-12-02",
+    "updated": "2026-12-08",
     "eyebrow": "Memoria"
   },
   "sites": [
@@ -155,6 +155,22 @@
       "visible": true,
       "featured": false,
       "image": "images/site-mx5ix4pk.jpg",
+      "isNew": true,
+      "newTab": true
+    },
+    {
+      "id": "site-mxe2p757",
+      "name": "あそびべーす Beta1.4",
+      "mark": "TG",
+      "genre": "game",
+      "desc": "麻雀、トランプ、カジノまで幅広いテーブルゲームを揃えています。",
+      "url": "https://hassesubchannel-lab.github.io/Asobi-base-Beta1/",
+      "path": "",
+      "tags": [],
+      "color": "#00916e",
+      "visible": true,
+      "featured": false,
+      "image": "images/site-mxe2p757.jpg",
       "isNew": true,
       "newTab": true
     }

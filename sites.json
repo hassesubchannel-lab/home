@@ -33,7 +33,7 @@
         "name": "Webサイト"
       }
     ],
-    "updated": "2026-12-14",
+    "updated": "2026-12-26",
     "eyebrow": "Memoria"
   },
   "sites": [
@@ -118,7 +118,10 @@
       "desc": "ラーメン屋で働く自由度の高いゲームです。\n最初は醤油ラーメン。お金をためてたくさんお店を拡張しよう",
       "url": "https://hassesubchannel-lab.github.io/Ramen",
       "path": "ramen",
-      "tags": [],
+      "tags": [
+        "シュミレーター",
+        "3D"
+      ],
       "color": "#f2a541",
       "visible": true,
       "featured": false,
@@ -134,7 +137,10 @@
       "desc": "バレーボールチームの1人になったような気分になれるゲームです。一人称で迫力◎",
       "url": "https://hassesubchannel-lab.github.io/Spike-Arena",
       "path": "",
-      "tags": [],
+      "tags": [
+        "3D",
+        "オンライン"
+      ],
       "color": "#00916e",
       "visible": true,
       "featured": true,
@@ -150,7 +156,9 @@
       "desc": "タイピングを極めるためのタイピングゲームです。\nタイピングだけでなく、地名や高速道路、駅名も極めれます",
       "url": "https://hassesubchannel-lab.github.io/Typing",
       "path": "",
-      "tags": [],
+      "tags": [
+        "タイピング"
+      ],
       "color": "#2a9d5c",
       "visible": true,
       "featured": false,
@@ -166,7 +174,9 @@
       "desc": "麻雀、トランプ、カジノまで幅広いテーブルゲームを揃えています。",
       "url": "https://hassesubchannel-lab.github.io/Asobi-base-Ver1.0/",
       "path": "",
-      "tags": [],
+      "tags": [
+        "ゲーム"
+      ],
       "color": "#00916e",
       "visible": true,
       "featured": false,
